@@ -70,7 +70,7 @@ jobs:
 
       - name: Clean up keystore
         if: always()
-        run: rm -f android/app/release.keystore
+        run: rm -f ${{ github.workspace }}/release.keystore
 
       - name: Collect artifacts
         run: |

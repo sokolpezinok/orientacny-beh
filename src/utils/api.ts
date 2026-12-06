@@ -82,7 +82,6 @@ class Api {
   static post = <T>(part: string, options?: Parameters<typeof this.fetch>[2]) => this.fetch<T>(part, "POST", options);
   static delete = <T>(part: string, options?: Parameters<typeof this.fetch>[2]) => this.fetch<T>(part, "DELETE", options);
 }
-console.log(Api);
 
 export type Club = {
   clubname: string;
@@ -413,8 +412,12 @@ export class SystemApi {
     await SystemApi.device_delete().catch((error) => console.warn(error));
     await Notifications.destroy().catch((error) => console.warn(error));
     allowLogout = true;
+    // drop the credentials too: if device_delete failed (offline), the token would stay valid on the device
     await Storage.updateStorage((s) => {
       s.isLoggedIn = false;
+      s.accessToken = null;
+      s.userId = null;
+      s.device = null;
     });
   };
 
