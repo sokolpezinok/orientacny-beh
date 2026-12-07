@@ -1,16 +1,18 @@
-import { IonButton, IonButtons, IonContent, IonIcon, IonInputPasswordToggle, IonItem, IonModal, IonPage, IonPopover, IonSelectOption } from "@ionic/react";
+import { IonButton, IonButtons, IonContent, IonIcon, IonInputPasswordToggle, IonItem, IonModal, IonPopover, IonSelect, IonSelectOption } from "@ionic/react";
 import { memo, useEffect, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { useHistory } from "react-router-dom";
 
 import { BackButton, Checkbox, Header, Input, PrimaryButton, Select, Spacing } from "@/components/ui/Design";
 import License from "@/components/ui/License";
+import { locales, setLocale } from "@/i18n";
 import { useModal } from "@/components/ui/Modals";
 import { sort } from "@/utils";
 import { GeneralApi, SystemApi } from "@/utils/api";
 import { Storage } from "@/utils/storage";
 import { ellipsisVertical } from "ionicons/icons";
 import Content, { RenderComponent, StatelessForm } from "../controllers/Content";
+import { Page } from "@/components/ui/Page";
 
 export default () => {
   const { t } = useTranslation();
@@ -23,6 +25,10 @@ const Login: RenderComponent<typeof GeneralApi.clubs> = memo(({ content }) => {
   const [showDebugClubs, setShowDebugClubs] = useState(import.meta.env.DEV);
   const [termsAccepted, setTermsAccepted] = useState(Storage.getStorage().preferences.hasAcceptedTerms);
   const [isOpen, setOpen] = useState(false);
+  const locale = Storage.useStorage((s) => s.preferences.locale);
+
+  // last used club, otherwise the club of this build (VITE_DEFAULT_CLUB, e.g. "zbm")
+  const [club, setClub] = useState<string | undefined>(Storage.getStorage().club?.clubname ?? import.meta.env.VITE_DEFAULT_CLUB ?? undefined);
 
   const { actionFeedbackModal, confirmModal } = useModal();
   const router = useHistory();
@@ -68,8 +74,15 @@ const Login: RenderComponent<typeof GeneralApi.clubs> = memo(({ content }) => {
   }, t("login.alertLoginError"));
 
   return (
-    <IonPage>
-      <div className="ml-auto p-4">
+    <Page>
+      <div className="flex items-center justify-end gap-2 p-4">
+        <IonSelect aria-label={t("settings.selectLanguage")} interface="popover" value={locale} onIonChange={(event) => setLocale(event.detail.value)} className="w-auto">
+          {Object.entries(locales).map(([value, name]) => (
+            <IonSelectOption key={value} value={value}>
+              {name}
+            </IonSelectOption>
+          ))}
+        </IonSelect>
         <IonButtons>
           <IonButton id="ellipsis">
             <IonIcon slot="icon-only" icon={ellipsisVertical} />
@@ -98,7 +111,7 @@ const Login: RenderComponent<typeof GeneralApi.clubs> = memo(({ content }) => {
                 <Input autocomplete="current-password" name="password" type="password" label={t("login.password")} required>
                   <IonInputPasswordToggle slot="end" />
                 </Input>
-                <Select name="clubname" label={t("login.club")} required>
+                <Select name="clubname" label={t("login.club")} value={club} onIonChange={(event) => setClub(event.detail.value)} required>
                   {content
                     .filter((child) => child.is_release || showDebugClubs)
                     .map((child) => (
@@ -133,6 +146,6 @@ const Login: RenderComponent<typeof GeneralApi.clubs> = memo(({ content }) => {
           </IonContent>
         </IonModal>
       </IonContent>
-    </IonPage>
+    </Page>
   );
 });

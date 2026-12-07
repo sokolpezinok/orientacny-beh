@@ -1,4 +1,4 @@
-import { IonContent, IonPage } from "@ionic/react";
+import { IonContent } from "@ionic/react";
 import { memo } from "react";
 import { useTranslation } from "react-i18next";
 
@@ -8,6 +8,7 @@ import { getClub } from "@/utils";
 import { UserApi } from "@/utils/api";
 import { StatelessForm } from "../controllers/Content";
 import { UserNotifyForm } from "./UserNotify";
+import { Page } from "@/components/ui/Page";
 
 const UserNotify = memo(() => {
   const { t } = useTranslation();
@@ -35,7 +36,7 @@ const UserNotify = memo(() => {
   }, t("users.notify.sendError"));
 
   return (
-    <IonPage>
+    <Page>
       <Header defaultHref="/tabs/users" title={t("users.notifyAll.title")} />
       <IonContent>
         <ItemGroup title={t("users.notify.notification")} subtitle={t("users.notifyAll.willReceiveImmediately")} />
@@ -46,7 +47,7 @@ const UserNotify = memo(() => {
           </ItemGroup>
         </StatelessForm>
       </IonContent>
-    </IonPage>
+    </Page>
   );
 });
 

@@ -1,4 +1,4 @@
-import { IonButton, IonContent, IonIcon, IonPage } from "@ionic/react";
+import { IonButton, IonContent, IonIcon } from "@ionic/react";
 import { trash } from "ionicons/icons";
 import { memo } from "react";
 import { useTranslation } from "react-i18next";
@@ -9,6 +9,7 @@ import { UserApi } from "@/utils/api";
 import { formatDatetime } from "@/utils/format";
 import { Storage } from "@/utils/storage";
 import Content, { RenderComponent } from "../controllers/Content";
+import { Page } from "@/components/ui/Page";
 
 export default () => <Content Render={Devices} fetchContent={UserApi.devices} />;
 
@@ -16,13 +17,13 @@ const Devices: RenderComponent<typeof UserApi.devices> = memo(({ onUpdate, conte
   const { t } = useTranslation();
 
   return (
-    <IonPage>
+    <Page>
       <Header defaultHref="/tabs/settings" title={t("devices.title")} />
       <IonContent>
         <Refresher onUpdate={onUpdate} />
         <DevicesContent content={content} onUpdate={onUpdate} />
       </IonContent>
-    </IonPage>
+    </Page>
   );
 });
 

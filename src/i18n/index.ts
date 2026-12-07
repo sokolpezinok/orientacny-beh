@@ -3,16 +3,20 @@ import i18next from "i18next";
 import { useEffect } from "react";
 import { initReactI18next, useTranslation } from "react-i18next";
 
+import { defaultLocale } from "./defaultLocale";
+import cs from "./resources/cs";
 import sk from "./resources/sk";
 
 export const locales = {
   sk: "Slovenčina",
+  cs: "Čeština",
 };
 
-export const defaultLocale = "sk";
+export { defaultLocale };
 
 const resources = {
   sk: { translation: sk },
+  cs: { translation: cs },
 };
 
 export const initTranslation = () => {
@@ -31,15 +35,34 @@ export const initTranslation = () => {
   });
 };
 
-export const useLoadTranslation = () => {
+// applies the stored language as soon as the storage is loaded (login page included) and follows changes
+export const useLoadTranslation = (hydrated: boolean) => {
   const { i18n } = useTranslation();
 
   useEffect(() => {
-    Storage.subscribeStorage(
+    if (!hydrated) return;
+
+    const { preferences } = Storage.getStorage();
+    const locale = preferences.localeChosen && preferences.locale in locales ? preferences.locale : defaultLocale;
+
+    if (preferences.locale !== locale) {
+      Storage.updateStorage((s) => {
+        s.preferences.locale = locale;
+      });
+    }
+    i18n.changeLanguage(locale);
+
+    return Storage.subscribeStorage(
       (s) => s.preferences.locale,
-      (locale) => {
-        i18n.changeLanguage(locale || defaultLocale);
+      (value) => {
+        i18n.changeLanguage(value || defaultLocale);
       }
     );
-  }, [i18n]);
+  }, [i18n, hydrated]);
 };
+
+export const setLocale = (locale: string) =>
+  Storage.updateStorage((s) => {
+    s.preferences.locale = locale;
+    s.preferences.localeChosen = true;
+  });

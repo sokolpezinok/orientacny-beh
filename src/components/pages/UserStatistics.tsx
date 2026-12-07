@@ -1,4 +1,4 @@
-import { IonContent, IonPage, IonRippleEffect } from "@ionic/react";
+import { IonContent, IonRippleEffect } from "@ionic/react";
 import { memo } from "react";
 import { useTranslation } from "react-i18next";
 import { useHistory } from "react-router-dom";
@@ -6,6 +6,7 @@ import { useHistory } from "react-router-dom";
 import { BooleanIcon, Header, Refresher } from "@/components/ui/Design";
 import { UserApi } from "@/utils/api";
 import Content, { RenderComponent } from "../controllers/Content";
+import { Page } from "@/components/ui/Page";
 
 export default () => <Content Render={UserNotify} fetchContent={UserApi.statistics} />;
 
@@ -14,7 +15,7 @@ const UserNotify: RenderComponent<typeof UserApi.statistics> = memo(({ content, 
   const router = useHistory();
 
   return (
-    <IonPage>
+    <Page>
       <Header defaultHref="/tabs/users" title={t("users.statistics.title")} />
       <IonContent>
         <Refresher onUpdate={onUpdate} />
@@ -41,6 +42,6 @@ const UserNotify: RenderComponent<typeof UserApi.statistics> = memo(({ content, 
           </tbody>
         </table>
       </IonContent>
-    </IonPage>
+    </Page>
   );
 });

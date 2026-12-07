@@ -8,6 +8,7 @@ import { useHistory, useParams } from "react-router-dom";
 
 import { Fatal, Refresher, SkeletonPage } from "@/components/ui/Design";
 import { useModal } from "@/components/ui/Modals";
+import { InsidePage, Page } from "@/components/ui/Page";
 
 type RenderComponentInner<T> = ComponentType<{ content: T; onUpdate: () => Promise<void> }>;
 export type RenderComponent<T extends (params: any) => Promise<any>> = RenderComponentInner<Awaited<ReturnType<T>>>;
@@ -56,28 +57,37 @@ const ContentInner = <T, P extends Record<string, string> = Record<string, strin
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [paramsKey]);
 
-  if (content !== null) {
-    return (
-      <StatefulFormContext.Provider value={formRef}>
-        <Render content={content} onUpdate={handleUpdate} />
-      </StatefulFormContext.Provider>
-    );
-  }
-
-  if (error === null) {
-    return <SkeletonPage />;
-  }
-
+  // one <IonPage> for the whole route: skeleton, error and content render inside it (see ui/Page.tsx)
   return (
     <IonPage>
-      <IonContent>
-        <Refresher onUpdate={handleUpdate} />
-        <Fatal title={errorText || t("api.dataLoadError")} subtitle={error + ""}>
-          {t("basic.pullToRefresh")}
-        </Fatal>
-      </IonContent>
+      <InsidePage.Provider value={true}>{renderInner()}</InsidePage.Provider>
     </IonPage>
   );
+
+  function renderInner() {
+    if (content !== null) {
+      return (
+        <StatefulFormContext.Provider value={formRef}>
+          <Render content={content} onUpdate={handleUpdate} />
+        </StatefulFormContext.Provider>
+      );
+    }
+
+    if (error === null) {
+      return <SkeletonPage />;
+    }
+
+    return (
+      <Page>
+        <IonContent>
+          <Refresher onUpdate={handleUpdate} />
+          <Fatal title={errorText || t("api.dataLoadError")} subtitle={error + ""}>
+            {t("basic.pullToRefresh")}
+          </Fatal>
+        </IonContent>
+      </Page>
+    );
+  }
 };
 
 const Content = memo(ContentInner) as typeof ContentInner;

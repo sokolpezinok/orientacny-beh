@@ -1,4 +1,4 @@
-import { IonBackButton, IonButtons, IonContent, IonPage } from "@ionic/react";
+import { IonBackButton, IonButtons, IonContent } from "@ionic/react";
 import { memo } from "react";
 import { useTranslation } from "react-i18next";
 import { useHistory } from "react-router-dom";
@@ -7,6 +7,7 @@ import { ColoredValue, Header, ItemGroup, PrimaryButton, Refresher, SmallSuccess
 import { FinancesApi, FinancesEnum } from "@/utils/api";
 import { lazyDate, stripTags } from "@/utils/format";
 import Content, { RenderComponent } from "../controllers/Content";
+import { Page } from "@/components/ui/Page";
 
 export default () => <Content Render={FinancesDetail} fetchContent={({ fin_id }) => FinancesApi.detail(+fin_id)} />;
 
@@ -19,7 +20,7 @@ export const FinancesDetail: RenderComponent<typeof FinancesApi.detail> = memo((
   };
 
   return (
-    <IonPage>
+    <Page>
       <Header title={t("finances.detail.title")}>
         <IonButtons slot="start">
           <IonBackButton defaultHref="/tabs/finances" />
@@ -77,6 +78,6 @@ export const FinancesDetail: RenderComponent<typeof FinancesApi.detail> = memo((
           {content.claim === FinancesEnum.CLAIM_UNOPENED && <PrimaryButton onClick={handleClick}>{t("finances.detail.claim")}</PrimaryButton>}
         </ItemGroup>
       </IonContent>
-    </IonPage>
+    </Page>
   );
 });

@@ -111,6 +111,7 @@ export default {
     notifyDeadlineDaysBefore: "Koľko dní pred termínom ma upozorniť ({{min}} - {{max}})",
     notifyAboutTheseRaceTypes: "Upozorniť ma na tieto typy pretekov:",
     notifyAboutTheseRankings: "Upozorniť ma na preteky z tohto rebríčka:",
+    raceEventType: "Typ akcie",
     dateChange: "Zmeny termínu",
     notifyAboutDateChange: "Upozorniť ma na zmeny termínu",
     finances: "Financie",
@@ -120,6 +121,10 @@ export default {
     notifyInternalEntryExpired: "Upozorniť ma, keď uplynul interný termín",
     notifyMemberMinus: "Upozorniť ma na členov, ktorí sa na účte dostali do mínusu",
     deniedByUser: "Povolenie bolo zrušené používateľom. Notifikácie môžeš povoliť v systémových nastaveniach.",
+    webNotConfigured: "Táto webová verzia nemá nastavené push notifikácie.",
+    webNotSupported: "Tento prehliadač nepodporuje push notifikácie.",
+    webInstallFirst: "Na iPhone najprv pridaj aplikáciu na plochu (Zdieľať → Pridať na plochu), otvor ju z plochy a potom zapni upozornenia.",
+    webTestToken: "Testovacia verzia: notifikácie zatiaľ neposiela members. Tento token skopíruj a pošli z neho testovaciu notifikáciu:",
   },
   profile: {
     title: "Profil",
@@ -221,6 +226,14 @@ export default {
       bodyPlaceholder: "Už len {{date}} sa dá prihlásiť. Nikto ďalší nechce ísť?",
       send: "Poslať celému klubu",
     },
+  },
+  install: {
+    prompt: "Nainštaluj si aplikáciu na plochu – otvorí sa ako aplikácia a budú fungovať upozornenia.",
+    install: "Nainštalovať",
+    iosBefore: "Pre inštaláciu klepni v Safari na",
+    iosAfter: "a zvoľ „Pridať na plochu“. Potom otváraj aplikáciu z plochy – len tak fungujú upozornenia.",
+    dismiss: "Zavrieť",
+    guide: "Podrobný návod",
   },
   settings: {
     title: "Nastavenia",

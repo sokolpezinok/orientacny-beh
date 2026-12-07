@@ -1,4 +1,4 @@
-import { IonButtons, IonContent, IonPage } from "@ionic/react";
+import { IonButtons, IonContent } from "@ionic/react";
 import { memo } from "react";
 import { Store } from "pullstate";
 import { useTranslation } from "react-i18next";
@@ -10,6 +10,7 @@ import { formatDatetime } from "@/utils/format";
 import { Storage } from "@/utils/storage";
 import Content, { RenderComponent, StatefulForm, useStatefulForm } from "../controllers/Content";
 import { useModal } from "../ui/Modals";
+import { Page } from "@/components/ui/Page";
 
 const fetchContent = ({ fin_id }: { fin_id: string }) => Promise.all([FinancesApi.detail(+fin_id), FinancesApi.claim_history(+fin_id)]);
 
@@ -43,7 +44,7 @@ const FinancesClaim: RenderComponent<typeof fetchContent> = memo(({ content: [de
   const lastMessage = isUpdate ? history[0].text : "";
 
   return (
-    <IonPage>
+    <Page>
       <Header title={t("finances.claim.title")}>
         <IonButtons slot="start">
           <BackButton defaultHref="#" onClick={() => router.replace(`/tabs/finances/${fin_id}`)} />
@@ -80,7 +81,7 @@ const FinancesClaim: RenderComponent<typeof fetchContent> = memo(({ content: [de
           ))}
         </ItemGroup>
       </IonContent>
-    </IonPage>
+    </Page>
   );
 });
 

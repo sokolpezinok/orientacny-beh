@@ -1,4 +1,4 @@
-import { initTranslation } from "@/i18n";
+import { initTranslation, useLoadTranslation } from "@/i18n";
 import { Storage } from "@/utils/storage";
 import { Capacitor, SystemBars, SystemBarsStyle } from "@capacitor/core";
 import { IonApp, IonPage, IonRouterOutlet, setupIonicReact } from "@ionic/react";
@@ -7,6 +7,7 @@ import { Suspense, useEffect } from "react";
 import { ErrorBoundary } from "react-error-boundary";
 import { useTranslation } from "react-i18next";
 import { Redirect, Route } from "react-router-dom";
+import InstallHint from "./controllers/InstallHint";
 import Login from "./pages/Login";
 import Tabs from "./Tabs";
 import { Fatal, SpinnerPage } from "./ui/Design";
@@ -48,6 +49,7 @@ const AppShell = () => {
   }, []);
 
   const isHydrated = Storage.useState((s) => s.hydrated);
+  useLoadTranslation(isHydrated);
 
   if (!isHydrated) return <SpinnerPage />;
 
@@ -63,6 +65,7 @@ const AppShell = () => {
             </IonRouterOutlet>
           </IonReactRouter>
         </Suspense>
+        <InstallHint />
       </ErrorBoundary>
     </IonApp>
   );
