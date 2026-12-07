@@ -16,6 +16,8 @@ const Users: RenderComponent<typeof UserApi.list> = memo(({ content, onUpdate })
   const { t } = useTranslation();
   const [table, setTable] = useState(content);
   const router = useHistory();
+  // older API without members_api#20 does not send phone: keep the chip column
+  const hasPhone = content.some((child) => child.phone !== undefined);
 
   const handleClear = () => {
     setTable(content);
@@ -30,7 +32,12 @@ const Users: RenderComponent<typeof UserApi.list> = memo(({ content, onUpdate })
     }
 
     const result = content.filter((child) => {
-      return normalize(child.name).includes(value) || normalize(child.surname).includes(value) || (child.si_chip + "").includes(value);
+      return (
+        normalize(child.name).includes(value) ||
+        normalize(child.surname).includes(value) ||
+        (child.si_chip + "").includes(value) ||
+        (child.phone ?? "").replace(/\s/g, "").includes(value.replace(/\s/g, ""))
+      );
     });
 
     setTable(result);
@@ -63,7 +70,7 @@ const Users: RenderComponent<typeof UserApi.list> = memo(({ content, onUpdate })
             <tr>
               <th>{t("profile.name")}</th>
               <th>{t("profile.surname")}</th>
-              <th>{t("profile.chipNumber")}</th>
+              <th>{hasPhone ? t("profile.phone") : t("profile.chipNumber")}</th>
               <th />
             </tr>
           </thead>
@@ -72,7 +79,17 @@ const Users: RenderComponent<typeof UserApi.list> = memo(({ content, onUpdate })
               <tr key={child.user_id} className="ion-activatable relative" onClick={() => router.push(`/tabs/users/${child.user_id}`, child)}>
                 <td>{child.name}</td>
                 <td>{child.surname}</td>
-                <td>{child.si_chip}</td>
+                <td>
+                  {!hasPhone ? (
+                    child.si_chip
+                  ) : child.phone ? (
+                    <a href={`tel:${child.phone.replace(/[^\d+]/g, "")}`} className="text-primary" onClick={(event) => event.stopPropagation()}>
+                      {child.phone}
+                    </a>
+                  ) : (
+                    "-"
+                  )}
+                </td>
                 <td>{<IonRippleEffect />}</td>
               </tr>
             ))}
