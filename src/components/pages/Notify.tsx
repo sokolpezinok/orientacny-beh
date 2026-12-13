@@ -76,9 +76,9 @@ export const NotifyForm = ({ store }: { store: Store<UserNotifyType> }) => {
   }, t("notify.permissionChangeError"));
 
   const handleChange = (event: IonInputCustomEvent<InputChangeEventDetail> | IonToggleCustomEvent<ToggleChangeEventDetail>) => {
-    const { name, value } = event.target;
-
-    console.log("changing", name, value);
+    const { name } = event.target;
+    // IonToggle's `value` is its static form value ("on"); its state is `checked`
+    const value = "checked" in event.detail ? event.detail.checked : event.target.value;
 
     store.update((s) => {
       (s as any)[name] = value;
@@ -133,8 +133,7 @@ export const NotifyForm = ({ store }: { store: Store<UserNotifyType> }) => {
         </Drawer>
       </ItemGroup>
       <ItemGroup title={t("notify.news")}>
-        <SmallWarning title={t("notify.sectionDoesNotSupportPushNotify")} />
-        <br />
+        {/* members API sends news as push too (cron ContentNewsBlock) */}
         <Toggle name="send_news" checked={state.send_news} onIonChange={handleChange}>
           {t("notify.notifyAboutNews")}
         </Toggle>
