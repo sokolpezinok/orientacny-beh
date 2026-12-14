@@ -4,9 +4,9 @@ import { useTranslation } from "react-i18next";
 import { useParams } from "react-router-dom";
 
 import { Header, Item, ItemGroup, Refresher } from "@/components/ui/Design";
+import { Page } from "@/components/ui/Page";
 import { UserApi } from "@/utils/api";
 import Content, { RenderComponent } from "../controllers/Content";
-import { Page } from "@/components/ui/Page";
 
 export default () => <Content Render={UserRaces} fetchContent={({ user_id }) => UserApi.user_races(+user_id)} />;
 
@@ -38,7 +38,7 @@ const UserRacesContent = ({ content }: { content: Awaited<ReturnType<typeof User
 
   return content.map((child) => (
     <Item key={child.race_id} routerLink={`/tabs/races/${child.race_id}`}>
-      <h2 className="!text-lg leading-snug">{child.name}</h2>
+      <h2 className="text-lg! leading-snug">{child.name}</h2>
       <p>{child.category || "-"}</p>
     </Item>
   ));

@@ -54,7 +54,7 @@ const InstallHint = () => {
   };
 
   return (
-    <div className="bg-primary-container text-on-primary-container fixed inset-x-0 bottom-0 z-[100000] flex items-center gap-3 p-4 pb-[max(1rem,env(safe-area-inset-bottom))] shadow-lg">
+    <div className="bg-primary-container text-on-primary-container fixed inset-x-0 bottom-0 z-100000 flex items-center gap-3 p-4 pb-[max(1rem,env(safe-area-inset-bottom))] shadow-lg">
       <div className="flex-1">
         {installEvent ? (
           <p>{t("install.prompt")}</p>
