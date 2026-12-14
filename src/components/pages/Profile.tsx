@@ -1,4 +1,4 @@
-import { IonButton, IonButtons, IonContent, IonIcon, IonPage, IonSelectOption } from "@ionic/react";
+import { IonButton, IonButtons, IonContent, IonIcon, IonSelectOption } from "@ionic/react";
 import { alertCircleOutline, save } from "ionicons/icons";
 import { Store } from "pullstate";
 import { memo } from "react";
@@ -10,6 +10,7 @@ import { UserApi, UserProfile as UserProfileType } from "@/utils/api";
 import countries from "@/utils/countries";
 import { Session } from "@/utils/storage";
 import Content, { RenderComponent, StatefulForm, useStatefulForm } from "../controllers/Content";
+import { Page } from "@/components/ui/Page";
 
 export default () => <Content Render={Profile} fetchContent={UserApi.profile} />;
 
@@ -24,7 +25,7 @@ const Profile: RenderComponent<typeof UserApi.profile> = memo(({ content, onUpda
   }, t("profile.profileUpdateError"));
 
   return (
-    <IonPage>
+    <Page>
       <Header defaultHref="/tabs/settings" title={t("profile.title")}>
         <IonButtons slot="end">
           <IonButton onClick={() => formRef.current?.submit()}>
@@ -36,7 +37,7 @@ const Profile: RenderComponent<typeof UserApi.profile> = memo(({ content, onUpda
         <Refresher onUpdate={onUpdate} />
         <StatefulForm Render={ProfileForm} content={content} onSubmit={handleSubmit} />
       </IonContent>
-    </IonPage>
+    </Page>
   );
 });
 

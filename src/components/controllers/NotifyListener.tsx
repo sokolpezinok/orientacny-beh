@@ -6,6 +6,7 @@ import { useHistory } from "react-router-dom";
 
 import { useModal } from "@/components/ui/Modals";
 import { SystemApi } from "@/utils/api";
+import { isWebPushConfigured } from "@/utils/firebase";
 import { Notifications, NotifyEvents } from "@/utils/notify";
 import i18next from "i18next";
 
@@ -32,6 +33,11 @@ const NotifyListener: FC = () => {
   }, i18next.t("api.notify.openError"));
 
   const handleNotifyReceived = backgroundActionFeedback(async (event: NotificationReceivedEvent) => {
+    if (!Capacitor.isNativePlatform()) {
+      await Notifications.notifyWeb(event.notification.title || "", event.notification.body || "", event.notification.data as any);
+      return;
+    }
+
     await Notifications.notify({
       title: event.notification.title || "",
       body: event.notification.body || "",
@@ -58,6 +64,21 @@ const NotifyListener: FC = () => {
         }, i18next.t("api.notify.removeListenerError"))();
       };
     }
-  }, [backgroundActionFeedback, handleNotifyActionPerformed, handleNotifyReceived, handleTokenReceived]);
+
+    // web: foreground messages arrive here, clicks are handled by the service worker (src/sw.ts),
+    // which may also ask an open window to navigate
+    if (isWebPushConfigured && "serviceWorker" in navigator) {
+      FirebaseMessaging.addListener("notificationReceived", handleNotifyReceived);
+      const onMessage = (event: MessageEvent) => {
+        if (event.data?.type === "navigate" && typeof event.data.url === "string") router.push(event.data.url);
+      };
+      navigator.serviceWorker.addEventListener("message", onMessage);
+
+      return () => {
+        navigator.serviceWorker.removeEventListener("message", onMessage);
+        FirebaseMessaging.removeAllListeners().catch((error) => console.warn(error));
+      };
+    }
+  }, [backgroundActionFeedback, handleNotifyActionPerformed, handleNotifyReceived, handleTokenReceived, router]);
 };
 export default NotifyListener;

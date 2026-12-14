@@ -42,7 +42,7 @@ export const lazyDate = (value: string | number) => {
   const date = toDate(value);
 
   const remainingDays = Math.ceil((+date - Date.now()) / 86400000);
-  const possibleWeekday = date.toLocaleDateString("sk-SK", { weekday: "long" });
+  const possibleWeekday = date.toLocaleDateString(i18next.language === "cs" ? "cs-CZ" : "sk-SK", { weekday: "long" });
 
   let weekday;
 

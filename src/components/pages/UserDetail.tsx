@@ -1,21 +1,69 @@
-import { IonBackButton, IonButtons, IonContent, IonPage } from "@ionic/react";
+import { IonBackButton, IonButtons, IonContent } from "@ionic/react";
 import { memo } from "react";
 
 import { Copyable, Header, ItemGroup, ItemLink, Refresher } from "@/components/ui/Design";
 import { doesManageUser } from "@/utils";
-import { UserApi } from "@/utils/api";
+import { UserApi, UserContact } from "@/utils/api";
 import { Session } from "@/utils/storage";
 import { useTranslation } from "react-i18next";
 import Content, { RenderComponent } from "../controllers/Content";
+import { Page } from "@/components/ui/Page";
 
-export default () => <Content Render={UserDetail} fetchContent={({ user_id }) => UserApi.detail(+user_id)} />;
+// contact is optional: hidden members and older API versions answer 404
+const fetchContent = ({ user_id }: { user_id: string }) => Promise.all([UserApi.detail(+user_id), UserApi.contact(+user_id).catch(() => null)]);
 
-export const UserDetail: RenderComponent<typeof UserApi.detail> = memo(({ content, onUpdate }) => {
+export default () => <Content Render={UserDetail} fetchContent={fetchContent} />;
+
+const emails = (value: string | null) => (value ?? "").split(/[\s,;]+/).filter((email) => email.includes("@"));
+
+const ContactLink = ({ label, href, text }: { label: string; href: string; text: string }) => (
+  <>
+    <h4>{label}</h4>
+    <p>
+      <a href={href} className="text-primary underline">
+        {text}
+      </a>
+    </p>
+  </>
+);
+
+const Contact = ({ contact }: { contact: UserContact }) => {
+  const { t } = useTranslation();
+  const address = [contact.address, [contact.postal_code, contact.city].filter(Boolean).join(" ")].filter(Boolean).join(", ");
+  const phones = [
+    [t("profile.phone"), contact.phone],
+    [t("profile.phoneHome"), contact.phone_home],
+    [t("profile.phoneWork"), contact.phone_work],
+  ].filter(([, phone]) => phone);
+
+  if (!emails(contact.email).length && !phones.length && !address) {
+    return null;
+  }
+
+  return (
+    <ItemGroup title={t("profile.contacts")}>
+      {phones.map(([label, phone]) => (
+        <ContactLink key={label} label={label!} href={`tel:${phone!.replace(/[^\d+]/g, "")}`} text={phone!} />
+      ))}
+      {emails(contact.email).map((email) => (
+        <ContactLink key={email} label={t("profile.email")} href={`mailto:${email}`} text={email} />
+      ))}
+      {address && (
+        <>
+          <h4>{t("profile.address")}</h4>
+          <Copyable text={address} />
+        </>
+      )}
+    </ItemGroup>
+  );
+};
+
+export const UserDetail: RenderComponent<typeof fetchContent> = memo(({ content: [content, contact], onUpdate }) => {
   const { t } = useTranslation();
   const advancedOptions = Session.getRawState().policies.adm_small || Session.getRawState().policies.mng_big;
 
   return (
-    <IonPage>
+    <Page>
       <Header title={t("users.detail.title")}>
         <IonButtons slot="start">
           <IonBackButton defaultHref="/tabs/users" />
@@ -28,6 +76,7 @@ export const UserDetail: RenderComponent<typeof UserApi.detail> = memo(({ conten
             {content.name} {content.surname}
           </h2>
         </ItemGroup>
+        {contact && <Contact contact={contact} />}
         <ItemGroup title={t("profile.chip")}>
           <h4>{t("profile.regNumber")}</h4>
           <Copyable text={content.reg || "-"} />
@@ -45,6 +94,6 @@ export const UserDetail: RenderComponent<typeof UserApi.detail> = memo(({ conten
           </>
         )}
       </IonContent>
-    </IonPage>
+    </Page>
   );
 });

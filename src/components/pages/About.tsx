@@ -1,4 +1,4 @@
-import { IonAccordionGroup, IonContent, IonPage } from "@ionic/react";
+import { IonAccordionGroup, IonContent } from "@ionic/react";
 import { memo } from "react";
 import { useTranslation } from "react-i18next";
 
@@ -6,6 +6,7 @@ import { Accordion, Anchor, BooleanIcon, Header, ItemGroup } from "@/components/
 import License from "@/components/ui/License";
 import { apiVersion } from "@/utils/api";
 import { Session, Storage } from "@/utils/storage";
+import { Page } from "@/components/ui/Page";
 
 const About = memo(() => {
   const { t } = useTranslation();
@@ -13,7 +14,7 @@ const About = memo(() => {
   const session = Session.getRawState();
 
   return (
-    <IonPage>
+    <Page>
       <Header defaultHref="/tabs/settings" title={t("about.title")} />
       <IonContent>
         <IonAccordionGroup>
@@ -72,7 +73,7 @@ const About = memo(() => {
         </ItemGroup>
         <ItemGroup title={t("about.apiVersion")}>{apiVersion}</ItemGroup>
       </IonContent>
-    </IonPage>
+    </Page>
   );
 });
 export default About;

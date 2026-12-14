@@ -1,4 +1,4 @@
-import { IonContent, IonPage, IonSelectOption } from "@ionic/react";
+import { IonContent, IonSelectOption } from "@ionic/react";
 import { memo } from "react";
 import { Trans, useTranslation } from "react-i18next";
 import { useParams } from "react-router-dom";
@@ -7,6 +7,7 @@ import { Header, Input, ItemGroup, PrimaryButton, Refresher, Select, SmallError,
 import { useModal } from "@/components/ui/Modals";
 import { UserApi } from "@/utils/api";
 import Content, { RenderComponent, StatelessForm } from "../controllers/Content";
+import { Page } from "@/components/ui/Page";
 
 const fetchContent = ({ user_id }: { user_id: string }) => Promise.all([UserApi.detail(+user_id), UserApi.user_devices(+user_id)]);
 
@@ -42,7 +43,7 @@ const UserNotify: RenderComponent<typeof fetchContent> = memo(({ content: [conte
   }, t("users.notify.sendError"));
 
   return (
-    <IonPage>
+    <Page>
       <Header defaultHref={`/tabs/users/${user_id}`} title={t("users.notify.title")} />
       <IonContent>
         <Refresher onUpdate={onUpdate} />
@@ -72,7 +73,7 @@ const UserNotify: RenderComponent<typeof fetchContent> = memo(({ content: [conte
           </ItemGroup>
         </StatelessForm>
       </IonContent>
-    </IonPage>
+    </Page>
   );
 });
 

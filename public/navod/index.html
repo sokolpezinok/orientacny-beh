@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="cs">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Návod – Přihlášky OB</title>
+<meta name="description" content="Jak si nainstalovat aplikaci Přihlášky OB na iPhone a Android a zapnout upozornění." />
+<link rel="icon" type="image/png" href="/favicon.png" />
+<link rel="apple-touch-icon" href="/pwa/icon-180.png" />
+<meta name="theme-color" content="#f76d22" />
+<style>
+  :root {
+    --accent: #e85d10;
+    --accent-ink: #ffffff;
+    --bg: #fdf7f4;
+    --card: #ffffff;
+    --ink: #22201f;
+    --muted: #6b625d;
+    --line: #eadfd8;
+    --note: #fff1e6;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --accent: #ff8a4c;
+      --accent-ink: #1a1210;
+      --bg: #171312;
+      --card: #221c1a;
+      --ink: #f3ece8;
+      --muted: #b3a69f;
+      --line: #3a302c;
+      --note: #2e221c;
+    }
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font: 17px/1.55 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  }
+  main { max-width: 640px; margin: 0 auto; padding: 24px 16px 48px; }
+  header { display: flex; align-items: center; gap: 14px; margin-bottom: 8px; }
+  header img { width: 52px; height: 52px; border-radius: 12px; }
+  h1 { font-size: 1.6rem; margin: 0; line-height: 1.2; }
+  .lead { color: var(--muted); margin: 8px 0 20px; }
+  .open {
+    display: block; text-align: center; text-decoration: none; font-weight: 600;
+    background: var(--accent); color: var(--accent-ink);
+    padding: 14px 16px; border-radius: 12px; margin: 0 0 24px;
+  }
+  section {
+    background: var(--card); border: 1px solid var(--line); border-radius: 14px;
+    padding: 4px 18px 14px; margin: 0 0 16px;
+  }
+  h2 { font-size: 1.2rem; margin: 16px 0 6px; }
+  ol { padding-left: 1.3em; margin: 8px 0; }
+  li { margin: 6px 0; }
+  .note { background: var(--note); border-radius: 10px; padding: 10px 14px; margin: 10px 0 4px; font-size: .95rem; }
+  .key { font-weight: 600; }
+  .sym { display: inline-block; min-width: 1.4em; text-align: center; font-weight: 700; }
+  footer { color: var(--muted); font-size: .9rem; text-align: center; margin-top: 24px; }
+  a { color: var(--accent); }
+</style>
+</head>
+<body>
+<main>
+  <header>
+    <img src="/pwa/icon-192.png" alt="" />
+    <h1>Přihlášky OB – návod</h1>
+  </header>
+  <p class="lead">Aplikace pro přihlašování na závody, novinky a upozornění. Není v App Store ani Google Play – instaluje se přímo z prohlížeče, zabere chvilku.</p>
+
+  <a class="open" href="/">Otevřít aplikaci</a>
+
+  <section>
+    <h2>iPhone / iPad</h2>
+    <ol>
+      <li>Otevři <span class="key">prihlasky.zabiny.club</span> v&nbsp;<span class="key">Safari</span> (ne v&nbsp;Chrome ani přímo z&nbsp;WhatsAppu / Messengeru – tam odkaz otevři „v Safari“).</li>
+      <li>Klepni na <span class="key">Sdílet</span> <span class="sym">⬆︎</span> (čtvereček se šipkou nahoru) a zvol <span class="key">Přidat na plochu</span>. Když ho nevidíš, posuň nabídku dolů nebo klepni na <span class="key">Zobrazit více</span>.</li>
+      <li>Potvrď <span class="key">Přidat</span>. Na ploše se objeví ikona <span class="key">Přihlášky OB</span>.</li>
+      <li><span class="key">Aplikaci vždy otevírej z&nbsp;ikony na ploše</span>, ne ze Safari. Jen tak zůstaneš přihlášený a fungují upozornění.</li>
+      <li>Přihlas se jménem a heslem do přihláškového systému. Klub je předvyplněný.</li>
+    </ol>
+    <p class="note">Upozornění na iPhonu fungují od iOS 16.4 a jen v aplikaci přidané na plochu.</p>
+  </section>
+
+  <section>
+    <h2>Android</h2>
+    <ol>
+      <li>Otevři <span class="key">prihlasky.zabiny.club</span> v&nbsp;<span class="key">Chrome</span>.</li>
+      <li>Dole klepni na <span class="key">Nainstalovat</span>, nebo v&nbsp;menu <span class="sym">⋮</span> zvol <span class="key">Nainstalovat aplikaci</span> / <span class="key">Přidat na plochu</span>.</li>
+      <li>Aplikaci otevírej z&nbsp;ikony <span class="key">Přihlášky OB</span> a přihlas se.</li>
+    </ol>
+  </section>
+
+  <section>
+    <h2>Upozornění – zapnutí</h2>
+    <ol>
+      <li>V&nbsp;aplikaci otevři <span class="key">Nastavení → Upozornění</span>.</li>
+      <li>Zapni <span class="key">Dostávat upozornění na toto zařízení</span> a povol oznámení, když se telefon zeptá. Tím si telefon přihlásíš k&nbsp;odběru.</li>
+      <li>V&nbsp;části <span class="key">Způsob posílání</span> zaškrtni <span class="key">Upozornění push notifikací</span>. Bez toho na telefon nic nepřijde, i když je přepínač nahoře zapnutý.</li>
+      <li>Níže vyber, na co chceš upozornit (viz další oddíl), a <span class="key">ulož ikonou diskety</span> vpravo nahoře. Bez uložení se změny neprojeví.</li>
+    </ol>
+    <p class="note">Přepínač <span class="key">na toto zařízení</span> platí jen pro telefon, na kterém ho zapneš – zapni ho na každém zařízení zvlášť. Co chceš dostávat (novinky, termíny…) je ale nastavení tvého účtu a platí pro všechna zařízení i pro web.</p>
+  </section>
+  <section>
+    <h2>Na co se dá upozornit</h2>
+    <ol>
+      <li><span class="key">Novinky</span> – když trenéři přidají novinku do přihláškového systému.</li>
+      <li><span class="key">Konec termínu přihlášek</span> – připomínka, kolik dní předem chceš upozornit (1–14). Pod tím vybereš sport a žebříček (Celostátní, Morava, Mistrovství…); když žebříček nevybereš, platí pro všechny akce.</li>
+      <li><span class="key">Změny v kalendáři</span> – změna termínu přihlášek, nově přidaná akce, změna data akce.</li>
+      <li>Trenéři ti také mohou poslat upozornění přímo – přijde hned, nezávisle na nastavení výše, pokud máš upozornění na zařízení zapnutá.</li>
+    </ol>
+    <p class="note">Připomínky a změny se rozesílají jednou denně, upozornění od trenérů okamžitě.</p>
+  </section>
+  <section>
+    <h2>E-maily</h2>
+    <ol>
+      <li>V&nbsp;části <span class="key">Způsob posílání</span> je i <span class="key">Upozornění na email</span> s&nbsp;adresou. Můžeš mít zapnuté obojí, jen push, nebo jen e-mail.</li>
+      <li>U dětí bývá v&nbsp;systému e-mail rodiče – pokud rodič e-maily nechce, odškrtni <span class="key">Upozornění na email</span> nebo uprav adresu.</li>
+    </ol>
+  </section>
+  <section>
+    <h2>Upozornění nechodí?</h2>
+    <ol>
+      <li>Zkontroluj <span class="key">Nastavení → Moje zařízení</span>: telefon tam má být a mít zapnutá upozornění.</li>
+      <li>Je zaškrtnuté <span class="key">Upozornění push notifikací</span> a nastavení je uložené?</li>
+      <li>Povolil jsi oznámení? <span class="key">iPhone:</span> Nastavení → Oznámení → Přihlášky OB. <span class="key">Android:</span> Nastavení → Aplikace → Přihlášky OB (nebo Chrome) → Oznámení.</li>
+      <li>Režim <span class="key">Nerušit / Soustředění</span> oznámení skryje.</li>
+      <li><span class="key">iPhone:</span> upozornění chodí jen do aplikace přidané na plochu (iOS 16.4 a novější), ne do Safari.</li>
+      <li>Po přeinstalování aplikace, smazání dat prohlížeče nebo novém telefonu zapni <span class="key">Dostávat upozornění na toto zařízení</span> znovu.</li>
+      <li>Pomůže i přepínač vypnout a zapnout – telefon se znovu přihlásí k&nbsp;odběru.</li>
+    </ol>
+  </section>
+
+  <section>
+    <h2>Tipy</h2>
+    <ol>
+      <li>Jazyk přepneš na přihlašovací obrazovce vpravo nahoře, nebo v&nbsp;Nastavení.</li>
+      <li>Přihlášení platí 90 dní. Uložené heslo ti telefon vyplní sám (Face ID / otisk prstu).</li>
+      <li>Nová verze se stáhne sama – stačí aplikaci zavřít a znovu otevřít.</li>
+      <li>Webová verze přihláškového systému: <a href="/members">members.eob.cz</a>.</li>
+    </ol>
+  </section>
+
+  <footer>SK Žabovřesky Brno · <a href="/">prihlasky.zabiny.club</a></footer>
+</main>
+</body>
+</html>

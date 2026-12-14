@@ -26,6 +26,7 @@ import { alertCircleOutline, checkmarkCircleOutline, chevronForward, clipboardOu
 import { ComponentProps, ComponentType, forwardRef, HTMLAttributes, MouseEvent as ReactMouseEvent, ReactNode, useEffect, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { useModal } from "./Modals";
+import { Page } from "./Page";
 
 export function Item({ children, className, innerPadding, ...props }: ComponentProps<typeof IonItem> & { innerPadding?: boolean }) {
   return (
@@ -217,7 +218,8 @@ export const Drawer = ({ children, active, className }: { children: ReactNode; a
 
 export function ItemLink({ children, style, ...props }: ComponentProps<typeof IonItem>) {
   return (
-    <IonItem lines="full" style={Object.assign({ "--padding-start": "0" }, style)} {...props}>
+    // detail={false}: iOS mode adds its own chevron to clickable items, which doubled ours
+    <IonItem lines="full" detail={false} style={Object.assign({ "--padding-start": "0" }, style)} {...props}>
       <div className="w-full p-4">{children}</div>
       <IonIcon slot="end" icon={chevronForward} />
     </IonItem>
@@ -353,7 +355,7 @@ export const SpinnerPage = ({ name = "circular" }: { name?: ComponentProps<typeo
 
 export const SkeletonPage = () => {
   return (
-    <IonPage>
+    <Page>
       <IonToolbar>
         <IonTitle>
           <IonSkeletonText animated style={{ width: "40%" }} />
@@ -377,6 +379,6 @@ export const SkeletonPage = () => {
           <IonSkeletonText animated style={{ width: "40%" }} />
         </div>
       </IonContent>
-    </IonPage>
+    </Page>
   );
 };

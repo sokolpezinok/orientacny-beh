@@ -11,7 +11,8 @@ import { Notifications } from "./notify";
 
 export const apiDomain = "members.eob.cz";
 export const apiVersion = 3;
-export const apiServer = `https://members.eob.cz/api/${import.meta.env.DEV ? "debug/" : ""}${apiVersion}`;
+// VITE_API_SERVER: other API, e.g. the local members_api e2e stack (http://localhost:10200/api/debug/3)
+export const apiServer = (import.meta.env as any).VITE_API_SERVER || `https://members.eob.cz/api/${import.meta.env.DEV ? "debug/" : ""}${apiVersion}`;
 
 const deviceNamePromise = Device.getInfo().then((info) => info.name || "");
 
@@ -107,8 +108,23 @@ export type UserDetail = {
   sort_name: string;
   reg: string;
   si_chip: number;
+  phone?: string | null; // only in /user/list, API with members_api#20
   chief_id: number | null;
   chief_pay: number | null;
+};
+
+export type UserContact = {
+  user_id: number;
+  name: string;
+  surname: string;
+  sort_name: string;
+  email: string | null;
+  address: string | null;
+  city: string | null;
+  postal_code: string | null;
+  phone: string | null;
+  phone_home: string | null;
+  phone_work: string | null;
 };
 
 export type UserPolicies = { policy_adm: boolean; policy_adm_small: boolean; policy_news: boolean; policy_regs: boolean; policy_fin: boolean; policy_mng_big: boolean; policy_mng_small: boolean };
@@ -157,6 +173,8 @@ export type UserNotify = {
   financial_limit: number;
   send_member_minus: boolean;
   send_internal_entry_expired: boolean;
+  // present only when the club database supports it (new API)
+  race_event_types?: { id: number; name: string; value: boolean }[];
 };
 
 export type UserNotifyUpdate = {
@@ -174,6 +192,7 @@ export type UserNotifyUpdate = {
   financial_limit: number;
   send_member_minus: boolean;
   send_internal_entry_expired: boolean;
+  race_event_types?: number;
 };
 
 export type UserDevice = {
@@ -195,6 +214,7 @@ export type UserStatistic = {
 
 export class UserApi {
   static detail = (user_id: number) => Api.get<UserDetail>(`/user/${user_id}`, { auth: true });
+  static contact = (user_id: number) => Api.get<UserContact>(`/user/${user_id}/contact`, { auth: true });
   static managing = (user_id: number) =>
     Api.get<UserDetail[]>(`/user/${user_id}/managing`, {
       auth: true,
@@ -421,10 +441,10 @@ export class SystemApi {
     });
   };
 
-  static fcm_token_update = (token: string) =>
-    Api.post(`/system/device/fcm_token`, {
+  static fcm_token_update = (token: string, applyDefaults = false) =>
+    Api.post<{ defaults_applied?: boolean }>(`/system/device/fcm_token`, {
       auth: true,
-      data: { token },
+      data: applyDefaults ? { token, apply_defaults: true } : { token },
     });
 
   static fcm_token_delete = () =>

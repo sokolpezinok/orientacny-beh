@@ -1,4 +1,4 @@
-import { IonButton, IonButtons, IonContent, IonIcon, IonPage } from "@ionic/react";
+import { IonButton, IonButtons, IonContent, IonIcon } from "@ionic/react";
 import { save } from "ionicons/icons";
 import { memo } from "react";
 import { useTranslation } from "react-i18next";
@@ -9,6 +9,7 @@ import { UserApi } from "@/utils/api";
 import Content, { RenderComponent, StatefulForm, useStatefulForm } from "../controllers/Content";
 import { useModal } from "../ui/Modals";
 import { ProfileForm } from "./Profile";
+import { Page } from "@/components/ui/Page";
 
 export default () => <Content Render={UserProfile} fetchContent={({ user_id }) => UserApi.user_profile(+user_id)} />;
 
@@ -24,7 +25,7 @@ const UserProfile: RenderComponent<typeof UserApi.user_profile> = memo(({ conten
   }, t("users.profile.updateError"));
 
   return (
-    <IonPage>
+    <Page>
       <Header title={t("users.profile.title")} defaultHref={`/tabs/users/${user_id}`}>
         <IonButtons slot="end">
           <IonButton onClick={() => formRef.current?.submit()}>
@@ -36,6 +37,6 @@ const UserProfile: RenderComponent<typeof UserApi.user_profile> = memo(({ conten
         <Refresher onUpdate={onUpdate} />
         <StatefulForm Render={ProfileForm} content={content} onSubmit={handleSubmit} />
       </IonContent>
-    </IonPage>
+    </Page>
   );
 });

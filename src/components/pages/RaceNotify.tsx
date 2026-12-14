@@ -1,4 +1,4 @@
-import { IonContent, IonPage } from "@ionic/react";
+import { IonContent } from "@ionic/react";
 import { memo } from "react";
 import { Trans, useTranslation } from "react-i18next";
 import { useParams } from "react-router-dom";
@@ -9,6 +9,7 @@ import { getClub } from "@/utils";
 import { RaceApi } from "@/utils/api";
 import { lazyDate } from "@/utils/format";
 import Content, { RenderComponent, StatelessForm } from "../controllers/Content";
+import { Page } from "@/components/ui/Page";
 
 export default () => <Content Render={RaceNotify} fetchContent={({ race_id }) => RaceApi.detail(+race_id)} />;
 
@@ -39,7 +40,7 @@ const RaceNotify: RenderComponent<typeof RaceApi.detail> = memo(({ content }) =>
   }, t("races.notify.sendError"));
 
   return (
-    <IonPage>
+    <Page>
       <Header defaultHref={`/tabs/races/${race_id}`} title={t("races.notify.title")} />
       <IonContent>
         <ItemGroup>
@@ -59,6 +60,6 @@ const RaceNotify: RenderComponent<typeof RaceApi.detail> = memo(({ content }) =>
           </ItemGroup>
         </StatelessForm>
       </IonContent>
-    </IonPage>
+    </Page>
   );
 });
