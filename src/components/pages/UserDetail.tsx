@@ -2,12 +2,12 @@ import { IonBackButton, IonButtons, IonContent } from "@ionic/react";
 import { memo } from "react";
 
 import { Copyable, Header, ItemGroup, ItemLink, Refresher } from "@/components/ui/Design";
+import { Page } from "@/components/ui/Page";
 import { doesManageUser } from "@/utils";
 import { UserApi, UserContact } from "@/utils/api";
 import { Session } from "@/utils/storage";
 import { useTranslation } from "react-i18next";
 import Content, { RenderComponent } from "../controllers/Content";
-import { Page } from "@/components/ui/Page";
 
 // contact is optional: hidden members and older API versions answer 404
 const fetchContent = ({ user_id }: { user_id: string }) => Promise.all([UserApi.detail(+user_id), UserApi.contact(+user_id).catch(() => null)]);
@@ -43,10 +43,16 @@ const Contact = ({ contact }: { contact: UserContact }) => {
   return (
     <ItemGroup title={t("profile.contacts")}>
       {phones.map(([label, phone]) => (
-        <ContactLink key={label} label={label!} href={`tel:${phone!.replace(/[^\d+]/g, "")}`} text={phone!} />
+        <>
+          <ContactLink key={label} label={label!} href={`tel:${phone!.replace(/[^\d+]/g, "")}`} text={phone!} />
+          <br />
+        </>
       ))}
       {emails(contact.email).map((email) => (
-        <ContactLink key={email} label={t("profile.email")} href={`mailto:${email}`} text={email} />
+        <>
+          <ContactLink key={email} label={t("profile.email")} href={`mailto:${email}`} text={email} />
+          <br />
+        </>
       ))}
       {address && (
         <>
