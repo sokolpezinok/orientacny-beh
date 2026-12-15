@@ -6,7 +6,7 @@ name: Web Image (PWA)
 
 on:
   push:
-    branches: [main, pwa-web-push]
+    branches: prod
   workflow_dispatch:
 
 permissions:
